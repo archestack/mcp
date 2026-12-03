@@ -442,6 +442,24 @@ describe('archestack-mcp over stdio', () => {
     assert.ok(ok.layers.length > 0);
   });
 
+  it('recommend_stack: pronouns and small words in a problem never count as a match', async () => {
+    const problem = 'watch my sites and alert me when they go down, then page us through chat';
+    const { isError, text } = await call('recommend_stack', { problem });
+    const body = isError ? { layers: [] } : JSON.parse(text);
+    const small = /^(they|them|their|when|then|through|down|us|all|also|this)$/;
+    for (const layer of body.layers) {
+      for (const pick of layer.picks) {
+        assert.ok(
+          !pick.matches.some((m: string) => small.test(m)),
+          `${pick.id} matched on ${pick.matches.join()}`,
+        );
+      }
+    }
+    assert.ok(
+      isError || !body.layers.some((l: { why: string }) => /\b(they|when|through)\b/.test(l.why)),
+    );
+  });
+
   it('recommend_stack: "offline" adds no model runtime, "data" no backend, Notion and fine-tune name their layer', async () => {
     const layersOf = async (problem: string) =>
       (await answer('recommend_stack', { problem })).layers.map(

@@ -134,7 +134,7 @@ export function registerInsightTools(server: McpServer, api: Api) {
 
 // Words that say what the user wants to do rather than what the tool is.
 const INTENT_WORDS = new Set(
-  'about any build building can could create data do does from get help how into just let like local locally make my need needs our over private send sending should some something team using use want we work works would you your'.split(
+  'about all also any as at be been being build building by can could create data did do does down from get help how if into just let like local locally make my need needs our out over private send sending should so some something team than their them then they this through under up us using use want we when where while who work works would you your'.split(
     ' ',
   ),
 );
