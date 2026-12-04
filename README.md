@@ -71,6 +71,12 @@ npm ci && npm run build
 
 Then point your client at `node /full/path/to/archestack-mcp/dist/index.js` instead of `npx -y @archestack/mcp`.
 
+## Try it online
+
+The server has a [Glama listing](https://glama.ai/mcp/servers/archestack/mcp). There you can browse its tools and check its quality score, or test it online with [MCP Inspector](https://glama.ai/mcp/inspector) before you install it.
+
+[![archestack/mcp MCP server](https://glama.ai/mcp/servers/archestack/mcp/badges/score.svg)](https://glama.ai/mcp/servers/archestack/mcp)
+
 ## Tools
 
 Choosing and applying:
